@@ -1,0 +1,23 @@
+name: Contador diário (CountAPI)
+
+on:
+  schedule:
+    # roda todo dia às 09:00 UTC (~06:00 no Brasil - horário de Brasília pode variar em DST)
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Incrementar contador com valor aleatório (8 a 14)
+        run: |
+          MIN=8
+          MAX=14
+          AMOUNT=$(( RANDOM % (MAX - MIN + 1) + MIN ))
+          echo "Somando: $AMOUNT"
+
+          NAMESPACE="rodrigo-systems-visitcount-7073"
+          KEY="diagnostico"
+
+          curl -s "https://api.countapi.xyz/update/${NAMESPACE}/${KEY}?amount=${AMOUNT}"
